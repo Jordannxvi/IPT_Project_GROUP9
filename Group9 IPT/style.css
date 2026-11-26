@@ -1,0 +1,357 @@
+
+/* =========================
+   GENERAL DESIGN
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+
+    background:
+        radial-gradient(circle at top left, #123c83, transparent 45%),
+        linear-gradient(135deg, #02051f, #061b46, #02051f);
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    display: flex;
+    width: 1100px;
+    min-height: 650px;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+
+    border: 1px solid rgba(80,160,255,0.3);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.55),
+        0 0 35px rgba(0,120,255,0.25);
+}
+
+/* =========================
+   LEFT SPORTS PANEL
+========================= */
+
+.left-panel {
+    width: 52%;
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(1,8,35,0.30),
+            rgba(0,35,100,0.20)
+        ),
+        url("sports.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 50px;
+    color: white;
+}
+
+/* DARK GLASS OVERLAY */
+
+.left-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(1,8,35,0.85),
+        transparent 75%
+    );
+}
+
+/* SPORTS TEXT */
+
+.overlay {
+    position: relative;
+    z-index: 2;
+    max-width: 390px;
+}
+
+.overlay h1 {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: white;
+
+    text-shadow:
+        0 0 15px rgba(0,140,255,0.8);
+}
+
+.overlay h2 {
+    font-size: 21px;
+    margin-top: 12px;
+    letter-spacing: 3px;
+    color: #45b5ff;
+}
+
+.overlay p {
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #d8eaff;
+}
+
+/* BLUE ACCENT LINE */
+
+.overlay::before {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    margin-bottom: 22px;
+
+    background: #168cff;
+    border-radius: 10px;
+
+    box-shadow: 0 0 15px #168cff;
+}
+
+/* =========================
+   RIGHT LOGIN PANEL
+========================= */
+
+.right-panel {
+    width: 48%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f0f6ff
+    );
+}
+
+.login-box {
+    width: 100%;
+    max-width: 370px;
+}
+
+/* LOGO */
+
+.logo {
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 22px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 38px;
+
+    background: linear-gradient(
+        135deg,
+        #063b85,
+        #138eff
+    );
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 20px rgba(0,100,220,0.25);
+}
+
+/* LOGIN HEADING */
+
+.login-box h2 {
+    text-align: center;
+    color: #082653;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.subtitle {
+    text-align: center;
+    color: #8090a5;
+    margin: 12px 0 35px;
+    font-size: 14px;
+}
+
+/* FORM LABELS */
+
+form label {
+    display: block;
+    margin-bottom: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+    color: #193b66;
+}
+
+/* INPUT FIELDS */
+
+form input[type="email"],
+form input[type="password"] {
+    width: 100%;
+    padding: 15px;
+
+    margin-bottom: 22px;
+
+    border: 1px solid #d9e4f2;
+    border-radius: 10px;
+
+    background: #f8fbff;
+
+    font-size: 14px;
+    outline: none;
+
+    transition: 0.3s;
+}
+
+form input:focus {
+    border-color: #168cff;
+
+    background: white;
+
+    box-shadow:
+        0 0 0 4px rgba(22,140,255,0.10);
+}
+
+/* REMEMBER PASSWORD */
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 12px;
+    margin-bottom: 28px;
+}
+
+.options .remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-weight: normal;
+    margin: 0;
+}
+
+.remember input {
+    accent-color: #087be0;
+}
+
+.options a,
+.register a {
+    color: #087be0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* LOGIN BUTTON */
+
+button {
+    width: 100%;
+    padding: 16px;
+
+    background: linear-gradient(
+        110deg,
+        #063b85,
+        #087be0,
+        #159eff
+    );
+
+    border: none;
+    border-radius: 10px;
+
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(0,100,220,0.25);
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 25px rgba(0,100,220,0.4);
+}
+
+/* REGISTER LINK */
+
+.register {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 28px;
+    color: #718096;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #9aa9bb;
+    margin-top: 40px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .left-panel {
+        width: 100%;
+        min-height: 300px;
+        padding: 30px;
+    }
+
+    .right-panel {
+        width: 100%;
+        padding: 40px 25px;
+    }
+
+    .overlay h1 {
+        font-size: 27px;
+    }
+
+    .overlay h2 {
+        font-size: 17px;
+    }
+}
